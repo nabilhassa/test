@@ -5,9 +5,9 @@ import { icon } from '../lib/icons';
 const builder = getProduct('bau-deinen-eigenen-wrap')!;
 ---
 <section class="wrap deals" aria-label="Angebote">
-  <div class="build">
+  <div class="build" data-reveal>
     <div class="build-txt">
-      <h2 class="display">Bau deinen <span class="o">eigenen Wrap</span></h2>
+      <h2 class="display" data-split>Bau deinen <span class="o">eigenen Wrap</span></h2>
       <p>Mit frisch zubereitetem, hausgemachtem Wrap-Brot. Grundpreis inklusive <b>1 Basis + 1 Sauce + Standard-Toppings</b> nach Wahl.</p>
       <ul class="build-steps">
         <li><b>Basis</b> Crispy Chicken · Grilled Chicken · Beef · Falafel · Thunfisch</li>
@@ -22,13 +22,13 @@ const builder = getProduct('bau-deinen-eigenen-wrap')!;
     </div>
   </div>
 
-  <div class="deal card">
+  <div class="deal card spot" data-reveal>
     <h2 class="display">Mach's <span class="o">zum Menü</span></h2>
     <p class="deal-price display">+4,90 €</p>
     <p>Pommes <b>oder</b> Süßkartoffel-Pommes + 1 Getränk nach Wahl. Einfach beim Burger oder Wrap auswählen.</p>
   </div>
 
-  <a href="/speisekarte?modus=abholung" class="deal card deal-pickup">
+  <a href="/speisekarte?modus=abholung" class="deal card deal-pickup spot" data-reveal style="--d:120ms">
     <span class="deal-ic" set:html={icon('bag', 40, 1.5)} />
     <h2 class="display"><span class="o">{orderSettings.pickupDiscountPercent}%</span> Abholer-Rabatt</h2>
     <p>Bestell online, hol's ab und spar automatisch {orderSettings.pickupDiscountPercent} % auf deine ganze Bestellung.</p>

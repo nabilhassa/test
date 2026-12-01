@@ -1,5 +1,4 @@
 ---
-import Logo from './Logo.astro';
 import { site } from '../data/site';
 import { icon } from '../lib/icons';
 const year = new Date().getFullYear();
@@ -7,7 +6,7 @@ const year = new Date().getFullYear();
 <footer class="ftr">
   <div class="wrap ftr-in">
     <div class="ftr-brand">
-      <Logo class="ftr-logo" />
+      <img src="/logo.svg" class="ftr-logo" alt="Big Bites Kitchen" width="130" height="188" loading="lazy" />
       <p class="display ftr-slogan">Good food. <span class="o">Bigger mood.</span></p>
     </div>
     <div class="ftr-col">
@@ -61,7 +60,7 @@ const year = new Date().getFullYear();
     gap: 14px;
     justify-items: start;
   }
-  .ftr-brand :global(.ftr-logo) {
+  .ftr-logo {
     width: 130px;
     height: auto;
   }

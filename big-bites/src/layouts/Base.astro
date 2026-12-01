@@ -10,11 +10,13 @@ interface Props {
   title?: string;
   description?: string;
   checkout?: boolean;
+  home?: boolean;
 }
 const {
   title,
   description = `${site.fullName} in ${site.address.city}: Smash Burger, Chicken Burger, Loaded Wraps, Bowls, Mac & Cheese und Milkshakes. Online bestellen – liefern lassen oder abholen und 10 % sparen.`,
   checkout = false,
+  home = false,
 } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name} ${site.address.city}` : `${site.name} ${site.address.city} – Burger, Wraps & Bowls`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -34,8 +36,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <link rel="preload" href="/logo.svg" as="image" type="image/svg+xml" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('fx');
+          setTimeout(function () {
+            if (!d.classList.contains('fx-ready')) d.classList.remove('fx');
+          }, 3000);
+        }
+      })();
+    </script>
   </head>
-  <body>
+  <body class={home ? 'home' : undefined}>
     <a class="skip" href="#main">Zum Inhalt springen</a>
     <Header />
     <main id="main">
@@ -43,6 +57,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
     <Footer />
     <OrderOverlay client:load checkout={checkout} />
+    <script>
+      import '../scripts/cinema';
+    </script>
     <style is:global>
       .skip {
         position: absolute;

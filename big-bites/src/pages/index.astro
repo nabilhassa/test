@@ -1,17 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Steps from '../components/Steps.astro';
+import Marquee from '../components/Marquee.astro';
 import Highlights from '../components/Highlights.astro';
+import BurgerStory from '../components/BurgerStory.astro';
+import Steps from '../components/Steps.astro';
 import Categories from '../components/Categories.astro';
 import Deals from '../components/Deals.astro';
 import Location from '../components/Location.astro';
 ---
-<Base>
+<Base home>
   <Hero />
+  <Marquee />
   <Highlights />
+  <BurgerStory />
   <Steps />
   <Categories />
   <Deals />
+  <Marquee words={['Lauenburg', 'Direkt im Bahnhof', 'Täglich 15 – 23 Uhr', 'Liefern oder Abholen', '10 % Abholer-Rabatt']} />
   <Location />
 </Base>

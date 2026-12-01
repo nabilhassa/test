@@ -6,7 +6,7 @@ import { icon } from '../lib/icons';
 <Base title="Kasse" checkout>
   <div class="wrap kasse">
     <a href="/speisekarte" class="back"><Fragment set:html={icon('back', 18)} /> Weiter einkaufen</a>
-    <h1 class="display">Kas<span class="o">se</span></h1>
+    <h1 class="display" data-split>Kas<span class="o">se</span></h1>
     <Checkout client:load />
   </div>
 </Base>

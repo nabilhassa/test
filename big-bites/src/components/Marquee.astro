@@ -1,0 +1,85 @@
+---
+// Two crossing bands of big moving text, like opening titles.
+import { icon } from '../lib/icons';
+interface Props {
+  words?: string[];
+}
+const { words = ['Smash Burger', 'Crispy Chicken', 'Loaded Wraps', 'Loaded Bowls', 'Mac & Cheese', 'Milkshakes', 'Good Food. Bigger Mood.'] } = Astro.props;
+const burger = icon('burger', 34, 2);
+const row = [...words, ...words];
+---
+<div class="marquee" aria-hidden="true">
+  <div class="mq mq-a">
+    <div class="mq-track">
+      {row.map((w) => <><span class="display">{w}</span><i set:html={burger} /></>)}
+    </div>
+  </div>
+  <div class="mq mq-b">
+    <div class="mq-track">
+      {[...row].reverse().map((w) => <><span class="display">{w}</span><i set:html={burger} /></>)}
+    </div>
+  </div>
+</div>
+
+<style>
+  .marquee {
+    position: relative;
+    height: 210px;
+    margin: 24px 0 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .mq {
+    position: absolute;
+    left: -5%;
+    width: 110%;
+    top: 50%;
+    padding: 14px 0;
+    overflow: hidden;
+  }
+  .mq-a {
+    background: var(--orange);
+    color: var(--on-orange);
+    transform: translateY(-50%) rotate(-3deg);
+    z-index: 2;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+  .mq-b {
+    background: #0b0a09;
+    border-block: 1px solid rgba(242, 107, 29, 0.4);
+    color: transparent;
+    transform: translateY(-50%) rotate(2.5deg);
+  }
+  .mq-track {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    width: max-content;
+    animation: mq 38s linear infinite;
+  }
+  .mq-b .mq-track {
+    animation-direction: reverse;
+    animation-duration: 46s;
+  }
+  .mq span {
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .mq-b span {
+    -webkit-text-stroke: 1.5px var(--cream);
+  }
+  .mq i {
+    display: inline-grid;
+    color: inherit;
+    opacity: 0.85;
+  }
+  .mq-b i {
+    color: var(--orange);
+  }
+  @keyframes mq {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

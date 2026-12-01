@@ -1,5 +1,7 @@
 /* Menu page */
 .m-head {
+  position: relative;
+  isolation: isolate;
   padding-top: 36px;
   padding-bottom: 18px;
   display: grid;
@@ -441,4 +443,33 @@
   font-weight: 400;
   font-size: 1.5rem;
   letter-spacing: 0.04em;
+}
+
+.m-glow {
+  position: absolute;
+  left: -10%;
+  top: -120px;
+  z-index: -1;
+  width: 720px;
+  height: 520px;
+  max-width: 120vw;
+  background: radial-gradient(closest-side, rgba(242, 107, 29, 0.24), transparent 75%);
+  filter: blur(10px);
+  pointer-events: none;
+  animation: m-glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes m-glow {
+  to {
+    transform: translate(40px, 20px) scale(1.08);
+    opacity: 0.75;
+  }
+}
+
+.msec-box {
+  transition: border-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.msec-box:hover {
+  box-shadow: 0 0 0 1px rgba(242, 107, 29, 0.4), 0 30px 80px rgba(242, 107, 29, 0.08);
 }

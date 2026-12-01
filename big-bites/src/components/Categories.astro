@@ -7,18 +7,19 @@ const cats = categories.map((c) => {
   return { ...c, count: items.length, from: Math.min(...items.map((p) => p.price)) };
 });
 ---
-<section class="wrap cats" aria-labelledby="cats-title">
+<section class="wrap cats has-ghost" aria-labelledby="cats-title">
+  <span class="bg-word" aria-hidden="true">Hunger?</span>
   <div class="cats-head">
     <div>
       <p class="eyebrow">Speisekarte</p>
-      <h2 id="cats-title" class="display section-title">Worauf hast du <span class="o">Hunger?</span></h2>
+      <h2 id="cats-title" class="display section-title" data-split>Worauf hast du <span class="o">Hunger?</span></h2>
     </div>
     <a href="/speisekarte" class="btn ghost">Ganze Karte</a>
   </div>
-  <ul class="cats-grid">
+  <ul class="cats-grid" data-stagger>
     {cats.map((c) => (
       <li>
-        <a href={`/speisekarte#${c.id}`} class="cat">
+        <a href={`/speisekarte#${c.id}`} class="cat spot">
           <span class="cat-ic" set:html={icon(c.icon, 34, 1.5)} />
           <span class="cat-name display">{c.short}</span>
           <span class="cat-meta">{c.count} Artikel · ab {price(c.from)} €</span>

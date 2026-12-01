@@ -5,14 +5,15 @@ import { price } from '../lib/money';
 const items = products.filter((p) => p.highlight && !p.builder);
 const catOf = (id: string) => categories.find((c) => c.id === id)!;
 ---
-<section class="hl" aria-labelledby="hl-title">
-  <div class="wrap">
+<section class="hl" id="favoriten" aria-labelledby="hl-title">
+  <div class="wrap has-ghost">
+    <span class="bg-word" aria-hidden="true">Favoriten</span>
     <p class="eyebrow">Unsere Favoriten</p>
-    <h2 id="hl-title" class="display section-title">Probier <span class="o">mal</span></h2>
+    <h2 id="hl-title" class="display section-title" data-split>Probier <span class="o">mal</span></h2>
   </div>
-  <ul class="hl-track wrap">
+  <ul class="hl-track wrap" data-stagger>
     {items.map((p) => (
-      <li class="hl-card">
+      <li class="hl-card spot">
         <span class="hl-cat"><span set:html={icon(catOf(p.category).icon, 18)} /> {catOf(p.category).short}</span>
         <h3 class="display">{p.name}</h3>
         <p>{p.ingredients ? p.ingredients.join(', ') : p.desc}</p>

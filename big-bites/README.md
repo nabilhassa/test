@@ -22,7 +22,13 @@ npm run build    # finished site in big-bites/dist/
 - **Menu, prices, allergens, extras, menu upgrade:** `src/data/menu.ts`
 - **Address, phone, opening hours, pickup discount, delivery fee, minimum order, preparation times:** `src/data/site.ts`
 - **Colours and fonts:** `src/styles/global.css`
-- **Logo:** `src/components/Logo.astro` (redrawn from the flyer; swap in the designer's file when available)
+- **Logo:** traced from the photo of the flyer into vector paths: `src/data/logo.ts` (shapes), `src/lib/logoSvg.ts` (builds the SVG). It is served as `/logo.svg` (header, footer) and inline in the hero, where its parts are animated. If the designer's original file arrives, replace the paths in `src/data/logo.ts`.
+
+## Cinematic effects
+- **Hero** (`src/components/Hero.astro`, `src/scripts/hero.ts`): letterbox opening, the logo assembles itself (bun drops, letters rise and slam in, frame and dripping patty), light sweep, spotlight, smoke, rising embers, mouse depth and a scroll-out fade.
+- **Burger scene** (`src/components/BurgerStory.astro`, `src/scripts/story.ts`): while scrolling, a burger is stacked layer by layer with five short lines of text.
+- **Marquee bands** (`src/components/Marquee.astro`), film grain, cursor light, spotlight cards, movie-title reveals for headings and smooth scrolling (Lenis) in `src/scripts/cinema.ts`.
+- Visitors who turned on "reduce motion" on their device get the same content without animation.
 
 ## How ordering works
 1. The visitor taps a dish → the customiser opens (size, basis, flavour, dips, remove ingredients, extras, "Mach's zum Menü", note).

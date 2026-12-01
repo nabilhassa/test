@@ -1,5 +1,4 @@
 ---
-import Logo from './Logo.astro';
 import CartButton from './islands/CartButton';
 import StatusPill from './islands/StatusPill';
 
@@ -13,7 +12,7 @@ const links = [
 <header class="hdr">
   <div class="wrap hdr-in">
     <a href="/" class="hdr-logo" aria-label="Big Bites – zur Startseite">
-      <Logo class="hdr-logo-svg" />
+      <img src="/logo.svg" class="hdr-logo-img" alt="" width="41" height="58" />
     </a>
     <nav class="hdr-nav" aria-label="Hauptmenü">
       {links.map((l) => (
@@ -37,6 +36,7 @@ const links = [
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
+    transition: background 0.4s ease, border-color 0.4s ease;
   }
   .hdr-in {
     display: flex;
@@ -48,9 +48,13 @@ const links = [
     display: block;
     flex: none;
   }
-  .hdr-logo :global(.hdr-logo-svg) {
+  .hdr-logo-img {
     height: calc(var(--header-h) - 14px);
     width: auto;
+    transition: transform 0.3s ease;
+  }
+  .hdr-logo:hover .hdr-logo-img {
+    transform: rotate(-4deg) scale(1.06);
   }
   .hdr-nav {
     display: none;

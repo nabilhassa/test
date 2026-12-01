@@ -7,12 +7,13 @@ const steps = [
   { ic: 'bag', title: ['Genießen', ''], text: `Liefern lassen oder selbst abholen und ${orderSettings.pickupDiscountPercent} % sparen. Bezahlen kannst du direkt online.` },
 ];
 ---
-<section id="so-gehts" class="wrap steps" aria-labelledby="steps-title">
+<section id="so-gehts" class="wrap steps has-ghost" aria-labelledby="steps-title">
+  <span class="bg-word" aria-hidden="true">So geht's</span>
   <p class="eyebrow">So einfach geht's</p>
-  <h2 id="steps-title" class="display section-title">In 3 Schritten zu <span class="o">deinem Essen</span></h2>
-  <ol class="steps-list">
+  <h2 id="steps-title" class="display section-title" data-split>In 3 Schritten zu <span class="o">deinem Essen</span></h2>
+  <ol class="steps-list" data-stagger>
     {steps.map((s, i) => (
-      <li class="step">
+      <li class="step spot">
         <span class="step-num display">{i + 1}</span>
         <span class="step-ic" set:html={icon(s.ic, 34, 1.6)} />
         <h3 class="display">{s.title[0]}</h3>

@@ -1,0 +1,280 @@
+---
+// Scroll scene: a burger is stacked layer by layer while five short lines tell the story.
+import { logo } from '../data/logo';
+import { icon } from '../lib/icons';
+
+const bun = logo.bun[0].d;
+const bunGloss = logo.bunGloss[0].d;
+const sauce = logo.patty[0].d;
+const steps = [
+  { t: ['Hausgemachte', 'Saucen'], p: 'Signature, Smoky Mayo, Hot Honey Ranch, Blueberry Barbecue – alles bei uns gemacht.' },
+  { t: ['110 g Beef.', 'Frisch gesmasht.'], p: 'Auf der heißen Platte flach gedrückt: außen kross, innen saftig.' },
+  { t: ['Käse, der', 'schmilzt.'], p: 'Cheddar direkt aufs heiße Patty – so wie es sein muss.' },
+  { t: ['Knackig', 'frisch.'], p: 'Salat, Tomate, rote Zwiebel, Gewürzgurke – jeden Tag frisch geschnitten.' },
+  { t: ['Deine', 'Regeln.'], p: 'Weglassen, extra dazu, als Menü – stell dir dein Essen genau so zusammen, wie du willst.' },
+];
+---
+<section class="story" aria-label="So entsteht dein Burger">
+  <div class="story-sticky">
+    <div class="story-bg" aria-hidden="true">
+      <span class="story-ghost display">Smash</span>
+    </div>
+    <div class="wrap story-grid">
+      <div class="story-text">
+        <p class="eyebrow">Smash. Stack. Bite.</p>
+        <ol class="story-steps">
+          {steps.map((s, i) => (
+            <li class={i === 0 ? 'on' : ''} data-step={i}>
+              <span class="story-num display">0{i + 1}<small>/0{steps.length}</small></span>
+              <h3 class="display">{s.t[0]} <span class="o">{s.t[1]}</span></h3>
+              <p>{s.p}</p>
+              {i === steps.length - 1 && (
+                <a href="/speisekarte" class="btn">Jetzt zusammenstellen <Fragment set:html={icon('arrow', 20, 2.2)} /></a>
+              )}
+            </li>
+          ))}
+        </ol>
+        <div class="story-bar" aria-hidden="true"><i></i></div>
+      </div>
+
+      <div class="story-visual" aria-hidden="true">
+        <div class="story-glow"></div>
+        <svg viewBox="0 0 600 560" class="story-svg">
+          <defs>
+            <radialGradient id="st-shadow">
+              <stop offset="0" stop-color="#000" stop-opacity=".7" />
+              <stop offset="1" stop-color="#000" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="st-patty" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7b3f22" />
+              <stop offset=".55" stop-color="#57291a" />
+              <stop offset="1" stop-color="#3a1a0f" />
+            </linearGradient>
+            <linearGradient id="st-bunb" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff8a3d" />
+              <stop offset=".35" stop-color="#f26b1d" />
+              <stop offset="1" stop-color="#c24f0e" />
+            </linearGradient>
+          </defs>
+          <ellipse class="st-shadow" cx="300" cy="470" rx="250" ry="26" fill="url(#st-shadow)" />
+
+          <!-- bottom bun -->
+          <g class="st-layer" data-from="0" data-to=".1">
+            <path d="M104 372h392q24 0 20 22l-6 34q-6 30-36 30H126q-30 0-36-30l-6-34q-4-22 20-22z" fill="url(#st-bunb)" />
+            <path d="M104 372h392q24 0 20 22H84q-4-22 20-22z" fill="#ffb27a" opacity=".55" />
+          </g>
+          <!-- sauce (from the logo) -->
+          <g class="st-layer" data-from=".07" data-to=".19">
+            <g transform="translate(31 -334) scale(.55)">
+              <path d={sauce} fill="#f56b18" />
+            </g>
+          </g>
+          <!-- patty -->
+          <g class="st-layer" data-from=".2" data-to=".33">
+            <rect x="92" y="300" width="416" height="76" rx="34" fill="url(#st-patty)" />
+            <path d="M120 318q90-12 180-4t176 2" stroke="#9b5634" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6" />
+            <g fill="#2c1209" opacity=".55">
+              <circle cx="150" cy="345" r="4" /><circle cx="205" cy="356" r="3" /><circle cx="262" cy="340" r="4" /><circle cx="318" cy="358" r="3" />
+              <circle cx="372" cy="342" r="4" /><circle cx="428" cy="356" r="3" /><circle cx="470" cy="338" r="3" /><circle cx="236" cy="330" r="2.5" />
+            </g>
+          </g>
+          <!-- cheese -->
+          <g class="st-layer" data-from=".36" data-to=".48">
+            <path d="M84 290h432l-10 26-46 4q-14 2-14 16v26q0 12-10 12t-10-12v-20q0-10-12-10H346q-12 0-12 10v42q0 13-11 13t-11-13v-38q0-12-12-12h-78q-12 0-14 12l-4 22q-2 11-12 10t-10-12l2-18q0-12-14-14l-82-6z" fill="#ffbd2e" />
+            <path d="M84 290h432l-6 12H90z" fill="#ffd774" />
+          </g>
+          <!-- lettuce -->
+          <g class="st-layer" data-from=".5" data-to=".6">
+            <path d="M70 262q20-12 44-4 22-14 46-2 22-12 46 0 22-14 46-2 24-12 48 0 22-12 46 0 24-12 46 0 24-12 46 2 24-6 44 8l-10 18q-20-10-38 2-22-10-44 2-24-12-46 0-22-10-46 2-24-12-46 0-22-12-46 0-24-12-46 0-24-10-44 2-20-10-40 0z" fill="#72bf3f" />
+            <path d="M80 266q140-14 440 0" stroke="#a6e06c" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7" />
+          </g>
+          <!-- tomato -->
+          <g class="st-layer" data-from=".58" data-to=".67">
+            <rect x="104" y="236" width="196" height="30" rx="15" fill="#e2402c" />
+            <rect x="300" y="238" width="196" height="30" rx="15" fill="#d93a27" />
+            <g fill="#ff8a6b" opacity=".8">
+              <ellipse cx="150" cy="251" rx="10" ry="5" /><ellipse cx="200" cy="251" rx="10" ry="5" /><ellipse cx="250" cy="251" rx="10" ry="5" />
+              <ellipse cx="350" cy="253" rx="10" ry="5" /><ellipse cx="400" cy="253" rx="10" ry="5" /><ellipse cx="450" cy="253" rx="10" ry="5" />
+            </g>
+          </g>
+          <!-- onion -->
+          <g class="st-layer" data-from=".65" data-to=".74">
+            <g fill="none" stroke="#b267b0" stroke-width="7">
+              <ellipse cx="190" cy="228" rx="62" ry="12" />
+              <ellipse cx="320" cy="226" rx="70" ry="12" />
+              <ellipse cx="430" cy="229" rx="56" ry="11" />
+            </g>
+          </g>
+          <!-- top bun (from the logo) -->
+          <g class="st-layer" data-from=".78" data-to=".92">
+            <g transform="translate(7 88) scale(.6)">
+              <path d={bun} fill="#f56b18" />
+              <path d={bunGloss} fill="#f4ebdd" />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/story';
+</script>
+
+<style>
+  .story {
+    position: relative;
+    margin-top: 40px;
+  }
+  :global(.fx) .story {
+    height: 460vh;
+  }
+  .story-sticky {
+    position: relative;
+    overflow: hidden;
+  }
+  :global(.fx) .story-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: grid;
+    align-items: center;
+  }
+  .story-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 70% 55%, rgba(242, 107, 29, 0.16), transparent 70%);
+    pointer-events: none;
+  }
+  .story-ghost {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(9rem, 32vw, 26rem);
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(242, 107, 29, 0.12);
+    white-space: nowrap;
+    line-height: 0.8;
+  }
+  .story-grid {
+    position: relative;
+    display: grid;
+    gap: 12px;
+    align-items: center;
+    padding-top: var(--header-h);
+  }
+  @media (min-width: 900px) {
+    .story-grid {
+      grid-template-columns: 1fr 1.1fr;
+      gap: 40px;
+      padding-top: 0;
+    }
+  }
+  .story-text {
+    position: relative;
+    order: 2;
+  }
+  @media (min-width: 900px) {
+    .story-text {
+      order: 0;
+    }
+  }
+  .story-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  .story-steps li {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+  }
+  :global(.fx) .story-steps li {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(8px);
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s ease;
+    pointer-events: none;
+  }
+  :global(.fx) .story-steps li.on {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    pointer-events: auto;
+  }
+  :global(html:not(.fx)) .story-steps li + li {
+    margin-top: 28px;
+  }
+  .story-num {
+    font-size: 1.4rem;
+    color: var(--orange);
+  }
+  .story-num small {
+    font-size: 0.8em;
+    color: var(--dim);
+    margin-left: 2px;
+  }
+  .story-steps h3 {
+    font-size: clamp(2.8rem, 8.5vw, 5.4rem);
+    line-height: 0.92;
+  }
+  .story-steps p {
+    margin: 0;
+    max-width: 42ch;
+    color: var(--muted);
+    font-size: clamp(0.92rem, 2.4vw, 1.08rem);
+  }
+  .story-steps .btn {
+    margin-top: 8px;
+  }
+  .story-bar {
+    position: relative;
+    height: 3px;
+    margin-top: 26px;
+    max-width: 260px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  :global(html:not(.fx)) .story-bar {
+    display: none;
+  }
+  .story-bar i {
+    position: absolute;
+    inset: 0;
+    background: var(--orange);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--sp, 0));
+  }
+  .story-visual {
+    position: relative;
+    width: min(100%, 620px);
+    justify-self: center;
+  }
+  @media (max-width: 899px) {
+    .story-visual {
+      width: min(92vw, 52svh, 460px);
+    }
+  }
+  .story-glow {
+    position: absolute;
+    inset: 10% 5%;
+    background: radial-gradient(closest-side, rgba(242, 107, 29, 0.3), transparent 75%);
+    filter: blur(20px);
+  }
+  .story-svg {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .story-svg :global(.st-layer) {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+  }
+</style>

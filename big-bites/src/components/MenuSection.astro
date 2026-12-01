@@ -10,9 +10,9 @@ const items = products.filter((p) => p.category === cat.id && !p.builder);
 const builder = products.find((p) => p.category === cat.id && p.builder);
 ---
 <section class="msec" id={cat.id} aria-labelledby={`h-${cat.id}`}>
-  <div class="msec-box">
+  <div class="msec-box" data-reveal>
     <header class="msec-head">
-      <h2 id={`h-${cat.id}`} class="display">
+      <h2 id={`h-${cat.id}`} class="display" data-split>
         {cat.title.map(([t, orange], i) => <>{i > 0 && ' '}<span class={orange ? 'o' : ''}>{t}</span></>)}
       </h2>
       {cat.note && <p>{cat.note}</p>}
@@ -24,7 +24,7 @@ const builder = products.find((p) => p.category === cat.id && p.builder);
   </div>
 
   {builder && (
-    <article class="builder" id={`p-${builder.id}`}>
+    <article class="builder" id={`p-${builder.id}`} data-reveal>
       <div>
         <h3 class="display">Bau deinen <span class="o">eigenen Wrap</span></h3>
         <p>{builder.desc}</p>

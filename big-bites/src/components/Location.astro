@@ -4,10 +4,10 @@ import { icon } from '../lib/icons';
 import StatusPill from './islands/StatusPill';
 ---
 <section id="kontakt" class="wrap loc" aria-labelledby="loc-title">
-  <div class="loc-card card">
+  <div class="loc-card card" data-reveal>
     <div class="loc-txt">
       <p class="eyebrow">Besuch uns</p>
-      <h2 id="loc-title" class="display section-title">Direkt im <span class="o">Bahnhof</span></h2>
+      <h2 id="loc-title" class="display section-title" data-split>Direkt im <span class="o">Bahnhof</span></h2>
       <StatusPill client:load />
       <ul class="loc-list">
         <li><span set:html={icon('pin', 22)} /><span>{site.address.street} ({site.address.note})<br />{site.address.zip} {site.address.city}</span></li>

@@ -25,12 +25,13 @@ const extras: [string, string][] = [
 ---
 <Base title="Speisekarte & Online bestellen" description="Die komplette Speisekarte von Big Bites Lauenburg: Smash Burger, Chicken Burger, Loaded Wraps, Mac & Cheese, Bowls, Sides, Milkshakes, Getränke und Desserts. Alles individuell anpassbar – jetzt online bestellen.">
   <div class="wrap m-head">
+    <div class="m-glow" aria-hidden="true"></div>
     <div>
       <p class="eyebrow">Wraps | Burger | Bowls | More</p>
-      <h1 class="display">Speise<span class="o">karte</span></h1>
-      <p class="lead">Tippe auf ein Gericht, um es nach deinem Geschmack anzupassen: Zutaten weglassen, Extras dazu oder als Menü bestellen.</p>
+      <h1 class="display" data-split>Speise<span class="o">karte</span></h1>
+      <p class="lead" data-reveal style="--d:300ms">Tippe auf ein Gericht, um es nach deinem Geschmack anzupassen: Zutaten weglassen, Extras dazu oder als Menü bestellen.</p>
     </div>
-    <div class="m-tools">
+    <div class="m-tools" data-reveal style="--d:450ms">
       <MenuModeSwitch client:load />
       <StatusPill client:load />
     </div>
@@ -49,7 +50,7 @@ const extras: [string, string][] = [
       <>
         <MenuSection cat={c} />
         {c.id === 'bowls' && (
-          <div class="m-info">
+          <div class="m-info" data-stagger>
             <div class="card">
               <h2 class="display">Mach's <span class="o">zum Menü</span> <span class="o">+4,90</span></h2>
               <p>Pommes <b>oder</b> Süßkartoffel-Pommes + 1 Getränk nach Wahl. Beide Pommes-Varianten zum gleichen Menü-Aufpreis. Wählbar bei allen Burgern und Wraps.</p>
@@ -66,7 +67,7 @@ const extras: [string, string][] = [
       </>
     ))}
 
-    <section id="allergene" class="card legend" aria-labelledby="legend-title">
+    <section id="allergene" class="card legend" data-reveal aria-labelledby="legend-title">
       <h2 id="legend-title" class="display">Legende – <span class="o">Allergene</span> &amp; Zusatzstoffe</h2>
       <p class="fine">{allergenNote}</p>
       <div class="legend-cols">

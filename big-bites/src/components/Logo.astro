@@ -1,0 +1,62 @@
+---
+// Big Bites logo, redrawn as SVG from the printed menu.
+// TODO: replace with the original logo file from the designer when available.
+interface Props {
+  class?: string;
+  title?: string;
+}
+const { class: className, title = 'Big Bites Kitchen – Est. 2026' } = Astro.props;
+const seeds: [number, number, number][] = [
+  [152, 54, -22], [200, 42, 0], [248, 54, 22],
+  [120, 86, -32], [174, 74, -10], [226, 74, 10], [280, 86, 32],
+  [148, 108, -14], [200, 102, 0], [252, 108, 14],
+];
+const kitchen = 'KITCHEN'.split('');
+---
+<svg class={className} viewBox="0 0 400 470" role="img" aria-label={title} xmlns="http://www.w3.org/2000/svg">
+  <title>{title}</title>
+  <!-- bun -->
+  <path d="M80 126C80 56 138 20 200 20s120 36 120 106z" fill="#f26b1d" />
+  <rect x="74" y="118" width="252" height="16" rx="8" fill="#f26b1d" />
+  <path d="M112 76c16-26 42-40 70-44" stroke="#ffa166" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75" />
+  {seeds.map(([x, y, r]) => (
+    <ellipse cx={x} cy={y} rx="6" ry="3" fill="#2a1408" transform={`rotate(${r} ${x} ${y})`} />
+  ))}
+
+  <!-- frame -->
+  <g stroke="#f4ebdd" stroke-width="9" stroke-linecap="round" fill="none">
+    <path d="M92 146H76q-24 0-24 24v52" />
+    <path d="M308 146h16q24 0 24 24v52" />
+    <path d="M52 302v86q0 22 20 22" />
+    <path d="M348 394q0 16-20 16" />
+  </g>
+
+  <!-- EST. / 2026 / KITCHEN -->
+  <g fill="#f26b1d">
+    <rect x="37" y="234" width="30" height="7" rx="2" />
+    <rect x="37" y="286" width="30" height="7" rx="2" />
+    <rect x="333" y="234" width="30" height="7" rx="2" />
+    <rect x="333" y="286" width="30" height="7" rx="2" />
+  </g>
+  <g fill="#f4ebdd" font-family="Anton, Impact, 'Arial Narrow', sans-serif" text-anchor="middle">
+    <text x="52" y="273" font-size="25">EST.</text>
+    <text x="348" y="273" font-size="25">2026</text>
+    {kitchen.map((ch, i) => (
+      <text x="348" y={313 + i * 12.6} font-size="14">{ch}</text>
+    ))}
+  </g>
+
+  <!-- words -->
+  <g font-family="Anton, Impact, 'Arial Narrow', sans-serif" text-anchor="middle">
+    <text x="205" y="263" font-size="148" textLength="212" lengthAdjust="spacingAndGlyphs" fill="#000" opacity=".55">BIG</text>
+    <text x="200" y="258" font-size="148" textLength="212" lengthAdjust="spacingAndGlyphs" fill="#f4ebdd">BIG</text>
+    <text x="205" y="393" font-size="148" textLength="266" lengthAdjust="spacingAndGlyphs" fill="#000" opacity=".5">BITES</text>
+    <text x="200" y="388" font-size="148" textLength="266" lengthAdjust="spacingAndGlyphs" fill="#f26b1d">BITES</text>
+  </g>
+
+  <!-- dripping patty -->
+  <path
+    d="M84 400h232q10 0 10 10t-10 10h-54v16a8 8 0 0 1-16 0v-16h-32v30a9 9 0 0 1-18 0v-30h-36v12a8 8 0 0 1-16 0v-12H84q-10 0-10-10t10-10z"
+    fill="#f26b1d"
+  />
+</svg>

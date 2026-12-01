@@ -1,0 +1,44 @@
+---
+import { products, type Category } from '../data/menu';
+import MenuItem from './MenuItem.astro';
+import { icon } from '../lib/icons';
+interface Props {
+  cat: Category;
+}
+const { cat } = Astro.props;
+const items = products.filter((p) => p.category === cat.id && !p.builder);
+const builder = products.find((p) => p.category === cat.id && p.builder);
+---
+<section class="msec" id={cat.id} aria-labelledby={`h-${cat.id}`}>
+  <div class="msec-box">
+    <header class="msec-head">
+      <h2 id={`h-${cat.id}`} class="display">
+        {cat.title.map(([t, orange], i) => <>{i > 0 && ' '}<span class={orange ? 'o' : ''}>{t}</span></>)}
+      </h2>
+      {cat.note && <p>{cat.note}</p>}
+    </header>
+    <div class="msec-items">
+      {items.map((p) => <MenuItem p={p} />)}
+    </div>
+    <slot />
+  </div>
+
+  {builder && (
+    <article class="builder" id={`p-${builder.id}`}>
+      <div>
+        <h3 class="display">Bau deinen <span class="o">eigenen Wrap</span></h3>
+        <p>{builder.desc}</p>
+        <dl class="builder-list">
+          <div><dt>Basis inklusive</dt><dd>Crispy Chicken · Grilled Chicken · Beef · Falafel · Thunfisch</dd></div>
+          <div><dt>1 Sauce inklusive</dt><dd>Blueberry Barbecue · Chili Cheese · Signature Sauce · Ketchup · Mayo · Garlic Parmesan Mayo · Hot Honey Ranch · Curry Mango · Remoulade · Pickle Ranch · Jalapeño Cream · Onion Crisp · Smoky Mayo</dd></div>
+          <div><dt>Standard-Toppings inklusive</dt><dd>Blattsalat · Tomate · Gewürzgurke · Gurke · Rucola · Paprika · Mais · rote Zwiebel · eingelegte Jalapeños · rote Bohnen · Oliven</dd></div>
+          <div><dt>Premium-Extras</dt><dd>Coleslaw +0,80 · Purple Slaw +0,50 · Röstzwiebeln +0,50 · Nacho Crunch Paprika +0,50 · Nacho Crunch Käse +0,50 · Parmesanflocken +0,80 · Rinderbacon +1,50 · Extra Sauce +0,80 · Extra Standard-Topping +0,50 · Extra Fleisch +2,50 · Extra Falafel +1,50 · Extra Thunfisch +1,50</dd></div>
+        </dl>
+      </div>
+      <div class="builder-cta">
+        <span class="display">8,90 €</span>
+        <button type="button" class="btn" data-product={builder.id}>Zusammenstellen <Fragment set:html={icon('arrow', 20, 2.2)} /></button>
+      </div>
+    </article>
+  )}
+</section>

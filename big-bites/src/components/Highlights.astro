@@ -1,0 +1,94 @@
+---
+import { categories, products } from '../data/menu';
+import { icon } from '../lib/icons';
+import { price } from '../lib/money';
+const items = products.filter((p) => p.highlight && !p.builder);
+const catOf = (id: string) => categories.find((c) => c.id === id)!;
+---
+<section class="hl" aria-labelledby="hl-title">
+  <div class="wrap">
+    <p class="eyebrow">Unsere Favoriten</p>
+    <h2 id="hl-title" class="display section-title">Probier <span class="o">mal</span></h2>
+  </div>
+  <ul class="hl-track wrap">
+    {items.map((p) => (
+      <li class="hl-card">
+        <span class="hl-cat"><span set:html={icon(catOf(p.category).icon, 18)} /> {catOf(p.category).short}</span>
+        <h3 class="display">{p.name}</h3>
+        <p>{p.ingredients ? p.ingredients.join(', ') : p.desc}</p>
+        <div class="hl-foot">
+          <span class="hl-price display">{p.sizes ? 'ab ' : ''}{price(p.price)} €</span>
+          <button type="button" class="btn sm" data-product={p.id} aria-label={`${p.name} anpassen und bestellen`}>
+            Anpassen <Fragment set:html={icon('plus', 18, 2.4)} />
+          </button>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .hl {
+    padding-top: 80px;
+  }
+  .hl-track {
+    list-style: none;
+    margin: 28px auto 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(270px, 1fr);
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--orange) transparent;
+  }
+  @media (min-width: 1100px) {
+    .hl-track {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, 1fr);
+      overflow: visible;
+    }
+  }
+  .hl-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px;
+    border-radius: var(--radius);
+    border: 2px solid var(--orange);
+    background: linear-gradient(160deg, rgba(242, 107, 29, 0.1), transparent 45%), var(--surface);
+    scroll-snap-align: start;
+  }
+  .hl-cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--orange-2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .hl-card h3 {
+    font-size: 2.1rem;
+  }
+  .hl-card p {
+    flex: 1;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .hl-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .hl-price {
+    font-size: 1.9rem;
+    color: var(--orange);
+  }
+</style>

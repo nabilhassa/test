@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+<Base title={title}>
+  <div class="wrap legal-page">
+    <h1 class="display">{title}</h1>
+    <div class="card legal-box">
+      <slot />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .legal-page {
+    padding-top: 40px;
+    max-width: 860px;
+  }
+  h1 {
+    font-size: clamp(3rem, 10vw, 4.6rem);
+    margin-bottom: 20px;
+  }
+  .legal-box {
+    padding: 28px 24px;
+    color: var(--muted);
+  }
+  .legal-box :global(h2) {
+    color: var(--text);
+    font-size: 1.1rem;
+    margin: 0 0 8px;
+  }
+</style>

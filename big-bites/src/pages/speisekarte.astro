@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import MenuSection from '../components/MenuSection.astro';
+import MenuModeSwitch from '../components/islands/MenuModeSwitch';
+import StatusPill from '../components/islands/StatusPill';
+import { additiveLegend, allergenLegend, allergenNote, categories } from '../data/menu';
+import { icon } from '../lib/icons';
+import '../styles/menu.css';
+
+const extras: [string, string][] = [
+  ['Extra Beef', '+2,50'],
+  ['Extra Crispy Chicken', '+2,50'],
+  ['Extra Falafel', '+1,50'],
+  ['Extra Thunfisch', '+1,50'],
+  ['Extra Rinderbacon', '+1,50'],
+  ['Extra Käse', '+0,80'],
+  ['Extra Sauce', '+0,80'],
+  ['Extra Parmesanflocken', '+0,80'],
+  ['Extra Coleslaw', '+0,80'],
+  ['Extra Purple Slaw', '+0,50'],
+  ['Extra Röstzwiebeln', '+0,50'],
+  ['Extra Nacho Crunch', '+0,50'],
+  ['Extra Gemüse / Standard-Topping', '+0,50'],
+];
+---
+<Base title="Speisekarte & Online bestellen" description="Die komplette Speisekarte von Big Bites Lauenburg: Smash Burger, Chicken Burger, Loaded Wraps, Mac & Cheese, Bowls, Sides, Milkshakes, Getränke und Desserts. Alles individuell anpassbar – jetzt online bestellen.">
+  <div class="wrap m-head">
+    <div>
+      <p class="eyebrow">Wraps | Burger | Bowls | More</p>
+      <h1 class="display">Speise<span class="o">karte</span></h1>
+      <p class="lead">Tippe auf ein Gericht, um es nach deinem Geschmack anzupassen: Zutaten weglassen, Extras dazu oder als Menü bestellen.</p>
+    </div>
+    <div class="m-tools">
+      <MenuModeSwitch client:load />
+      <StatusPill client:load />
+    </div>
+  </div>
+
+  <nav class="m-nav" aria-label="Kategorien">
+    <ul class="wrap">
+      {categories.map((c) => (
+        <li><a href={`#${c.id}`} data-nav={c.id}><span class="i" set:html={icon(c.icon, 18)} />{c.short}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="wrap m-sections">
+    {categories.map((c) => (
+      <>
+        <MenuSection cat={c} />
+        {c.id === 'bowls' && (
+          <div class="m-info">
+            <div class="card">
+              <h2 class="display">Mach's <span class="o">zum Menü</span> <span class="o">+4,90</span></h2>
+              <p>Pommes <b>oder</b> Süßkartoffel-Pommes + 1 Getränk nach Wahl. Beide Pommes-Varianten zum gleichen Menü-Aufpreis. Wählbar bei allen Burgern und Wraps.</p>
+            </div>
+            <div class="card">
+              <h2 class="display"><span class="o">Extras</span></h2>
+              <p>Direkt beim Gericht auswählbar.</p>
+              <ul class="extras-list">
+                {extras.map(([n, pr]) => <li><span>{n}</span><b>{pr}</b></li>)}
+              </ul>
+            </div>
+          </div>
+        )}
+      </>
+    ))}
+
+    <section id="allergene" class="card legend" aria-labelledby="legend-title">
+      <h2 id="legend-title" class="display">Legende – <span class="o">Allergene</span> &amp; Zusatzstoffe</h2>
+      <p class="fine">{allergenNote}</p>
+      <div class="legend-cols">
+        <div>
+          <h3>Allergene</h3>
+          <dl>{allergenLegend.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+        </div>
+        <div>
+          <h3>Zusatzstoffe</h3>
+          <dl>{additiveLegend.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Highlight the category that is currently on screen.
+  const links = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach((a) => links.set(a.dataset.nav!, a));
+  let current = '';
+  const setActive = (id: string) => {
+    if (id === current) return;
+    current = id;
+    links.forEach((a, key) => a.classList.toggle('active', key === id));
+    const a = links.get(id);
+    if (a) {
+      const ul = a.closest('ul')!;
+      ul.scrollTo({ left: a.offsetLeft - ul.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
+    }
+  };
+  const sections = [...document.querySelectorAll<HTMLElement>('.msec')];
+  const onScroll = () => {
+    const y = window.innerHeight * 0.3;
+    let id = sections[0]?.id ?? '';
+    for (const s of sections) if (s.getBoundingClientRect().top < y) id = s.id;
+    setActive(id);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>

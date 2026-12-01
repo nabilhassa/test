@@ -1,0 +1,31 @@
+---
+import { isQuickAdd, type Product } from '../data/menu';
+import { icon } from '../lib/icons';
+import { price } from '../lib/money';
+interface Props {
+  p: Product;
+}
+const { p } = Astro.props;
+const quick = isQuickAdd(p);
+const text = p.ingredients ? p.ingredients.join(', ') : p.desc;
+const codes = [p.allergens && `(${p.allergens})`, p.additives && `(${p.additives})`].filter(Boolean).join(' ');
+---
+<article class="item" id={`p-${p.id}`}>
+  <div class="item-txt">
+    <h3 class="item-name">
+      <button type="button" data-product={p.id} aria-label={quick ? `${p.name} in den Warenkorb legen` : `${p.name} anpassen und bestellen`}>
+        {p.name}
+      </button>
+      {codes && <span class="codes">{codes}</span>}
+    </h3>
+    {text && <p class="item-desc">{text}</p>}
+    {p.note && p.category === 'drinks' && <p class="item-note">{p.note}</p>}
+  </div>
+  <div class="item-side">
+    <span class="item-price display">
+      {p.sizes ? p.sizes.map((s, i) => <>{i > 0 && <span class="sep">|</span>}{price(s.price)}</>) : price(p.price)}
+    </span>
+    {p.sizes && p.sizes[0].id === 'normal' && <span class="item-sizes">Normal | Groß</span>}
+    <span class="plus-btn" aria-hidden="true" set:html={icon('plus', 20, 2.6)} />
+  </div>
+</article>

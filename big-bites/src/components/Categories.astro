@@ -1,0 +1,88 @@
+---
+import { categories, products } from '../data/menu';
+import { icon } from '../lib/icons';
+import { price } from '../lib/money';
+const cats = categories.map((c) => {
+  const items = products.filter((p) => p.category === c.id);
+  return { ...c, count: items.length, from: Math.min(...items.map((p) => p.price)) };
+});
+---
+<section class="wrap cats" aria-labelledby="cats-title">
+  <div class="cats-head">
+    <div>
+      <p class="eyebrow">Speisekarte</p>
+      <h2 id="cats-title" class="display section-title">Worauf hast du <span class="o">Hunger?</span></h2>
+    </div>
+    <a href="/speisekarte" class="btn ghost">Ganze Karte</a>
+  </div>
+  <ul class="cats-grid">
+    {cats.map((c) => (
+      <li>
+        <a href={`/speisekarte#${c.id}`} class="cat">
+          <span class="cat-ic" set:html={icon(c.icon, 34, 1.5)} />
+          <span class="cat-name display">{c.short}</span>
+          <span class="cat-meta">{c.count} Artikel · ab {price(c.from)} €</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .cats {
+    padding-top: 80px;
+  }
+  .cats-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .cats-grid {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (min-width: 700px) {
+    .cats-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .cats-grid {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+  }
+  .cat {
+    display: grid;
+    gap: 6px;
+    height: 100%;
+    padding: 18px 16px;
+    border-radius: var(--radius);
+    border: 2px solid var(--line-2);
+    background: var(--surface);
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+  }
+  .cat:hover {
+    border-color: var(--orange);
+    background: var(--surface-2);
+    transform: translateY(-2px);
+  }
+  .cat-ic {
+    color: var(--orange);
+    margin-bottom: 6px;
+  }
+  .cat-name {
+    font-size: 1.65rem;
+  }
+  .cat-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import '../styles/order.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import OrderOverlay from '../components/islands/OrderOverlay';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  checkout?: boolean;
+}
+const {
+  title,
+  description = `${site.fullName} in ${site.address.city}: Smash Burger, Chicken Burger, Loaded Wraps, Bowls, Mac & Cheese und Milkshakes. Online bestellen – liefern lassen oder abholen und 10 % sparen.`,
+  checkout = false,
+} = Astro.props;
+const fullTitle = title ? `${title} | ${site.name} ${site.address.city}` : `${site.name} ${site.address.city} – Burger, Wraps & Bowls`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#121110" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt springen</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <OrderOverlay client:load checkout={checkout} />
+    <style is:global>
+      .skip {
+        position: absolute;
+        left: 12px;
+        top: -60px;
+        z-index: 100;
+        padding: 10px 16px;
+        border-radius: 10px;
+        background: var(--orange);
+        color: var(--on-orange);
+        font-weight: 600;
+      }
+      .skip:focus {
+        top: 12px;
+      }
+    </style>
+  </body>
+</html>

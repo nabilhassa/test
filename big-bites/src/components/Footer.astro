@@ -1,0 +1,111 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../data/site';
+import { icon } from '../lib/icons';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand">
+      <Logo class="ftr-logo" />
+      <p class="display ftr-slogan">Good food. <span class="o">Bigger mood.</span></p>
+    </div>
+    <div class="ftr-col">
+      <h2 class="eyebrow">Öffnungszeiten</h2>
+      <p>{site.hours.label}<br /><b>{site.hours.open} – {site.hours.close} Uhr</b></p>
+      <p class="muted">Lieferung &amp; Abholung</p>
+    </div>
+    <div class="ftr-col">
+      <h2 class="eyebrow">Kontakt</h2>
+      <p>
+        {site.address.street} ({site.address.note})<br />
+        {site.address.zip} {site.address.city}
+      </p>
+      <p><a href={site.phoneHref} class="ftr-link"><Fragment set:html={icon('phone', 18)} /> {site.phone}</a></p>
+    </div>
+    <div class="ftr-col">
+      <h2 class="eyebrow">Infos</h2>
+      <ul>
+        <li><a href="/speisekarte">Speisekarte</a></li>
+        <li><a href="/speisekarte#allergene">Allergene &amp; Zusatzstoffe</a></li>
+        <li><a href="/impressum">Impressum</a></li>
+        <li><a href="/datenschutz">Datenschutz</a></li>
+        <li><a href="/agb">AGB</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap ftr-bottom">
+    <span>© {year} {site.fullName}</span>
+    <span>Alle Preise in Euro inkl. MwSt.</span>
+  </div>
+</footer>
+
+<style>
+  .ftr {
+    margin-top: 96px;
+    padding: 56px 0 calc(96px + env(safe-area-inset-bottom));
+    background: #0d0c0b;
+    border-top: 2px solid var(--orange);
+  }
+  .ftr-in {
+    display: grid;
+    gap: 32px;
+  }
+  @media (min-width: 760px) {
+    .ftr-in {
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    }
+  }
+  .ftr-brand {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+  }
+  .ftr-brand :global(.ftr-logo) {
+    width: 130px;
+    height: auto;
+  }
+  .ftr-slogan {
+    font-size: 1.7rem;
+  }
+  .ftr-col p,
+  .ftr-col ul {
+    margin: 0 0 8px;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  .ftr-col ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .ftr-col a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .ftr-col a:hover {
+    color: var(--orange-2);
+  }
+  .ftr-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text) !important;
+    font-weight: 600;
+  }
+  .muted {
+    color: var(--muted) !important;
+  }
+  .ftr-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 0.82rem;
+  }
+</style>

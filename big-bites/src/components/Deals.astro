@@ -1,0 +1,136 @@
+---
+import { getProduct } from '../data/menu';
+import { orderSettings } from '../data/site';
+import { icon } from '../lib/icons';
+const builder = getProduct('bau-deinen-eigenen-wrap')!;
+---
+<section class="wrap deals" aria-label="Angebote">
+  <div class="build">
+    <div class="build-txt">
+      <h2 class="display">Bau deinen <span class="o">eigenen Wrap</span></h2>
+      <p>Mit frisch zubereitetem, hausgemachtem Wrap-Brot. Grundpreis inklusive <b>1 Basis + 1 Sauce + Standard-Toppings</b> nach Wahl.</p>
+      <ul class="build-steps">
+        <li><b>Basis</b> Crispy Chicken · Grilled Chicken · Beef · Falafel · Thunfisch</li>
+        <li><b>Sauce</b> 13 Saucen von Blueberry Barbecue bis Smoky Mayo</li>
+        <li><b>Toppings</b> Salat, Tomate, Jalapeños, Mais, Oliven …</li>
+        <li><b>Premium</b> Coleslaw, Rinderbacon, Nacho Crunch …</li>
+      </ul>
+    </div>
+    <div class="build-cta">
+      <span class="build-price display">8,90 €</span>
+      <button type="button" class="btn" data-product={builder.id}>Jetzt zusammenstellen</button>
+    </div>
+  </div>
+
+  <div class="deal card">
+    <h2 class="display">Mach's <span class="o">zum Menü</span></h2>
+    <p class="deal-price display">+4,90 €</p>
+    <p>Pommes <b>oder</b> Süßkartoffel-Pommes + 1 Getränk nach Wahl. Einfach beim Burger oder Wrap auswählen.</p>
+  </div>
+
+  <a href="/speisekarte?modus=abholung" class="deal card deal-pickup">
+    <span class="deal-ic" set:html={icon('bag', 40, 1.5)} />
+    <h2 class="display"><span class="o">{orderSettings.pickupDiscountPercent}%</span> Abholer-Rabatt</h2>
+    <p>Bestell online, hol's ab und spar automatisch {orderSettings.pickupDiscountPercent} % auf deine ganze Bestellung.</p>
+  </a>
+</section>
+
+<style>
+  .deals {
+    padding-top: 80px;
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 900px) {
+    .deals {
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .build {
+      grid-column: span 2;
+    }
+  }
+  .build {
+    display: grid;
+    gap: 20px;
+    padding: 28px 24px;
+    border-radius: 22px;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  @media (min-width: 900px) {
+    .build {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding: 36px 40px;
+    }
+  }
+  .build h2 {
+    font-size: clamp(2.4rem, 7vw, 3.8rem);
+    color: #2a2522;
+  }
+  .build p {
+    margin: 10px 0 0;
+    color: #4b443e;
+  }
+  .build-steps {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    font-size: 0.92rem;
+    color: #4b443e;
+  }
+  .build-steps b {
+    display: inline-block;
+    min-width: 84px;
+    color: var(--orange);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
+  }
+  .build-cta {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+  }
+  @media (min-width: 900px) {
+    .build-cta {
+      justify-items: center;
+    }
+  }
+  .build-price {
+    font-size: 3.4rem;
+    color: var(--orange);
+  }
+  .deal {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 26px 24px;
+    text-decoration: none;
+  }
+  .deal h2 {
+    font-size: clamp(2.2rem, 6vw, 3rem);
+  }
+  .deal-price {
+    font-size: 2.4rem;
+    color: var(--orange);
+  }
+  .deal p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .deal-pickup {
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .deal-pickup:hover {
+    transform: translateY(-2px);
+    background: var(--surface-2);
+  }
+  .deal-ic {
+    color: var(--orange);
+  }
+</style>

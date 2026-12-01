@@ -1,0 +1,97 @@
+---
+import Logo from './Logo.astro';
+import CartButton from './islands/CartButton';
+import StatusPill from './islands/StatusPill';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/speisekarte', label: 'Speisekarte' },
+  { href: '/#so-gehts', label: "So geht's" },
+  { href: '/#kontakt', label: 'Kontakt' },
+];
+---
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href="/" class="hdr-logo" aria-label="Big Bites – zur Startseite">
+      <Logo class="hdr-logo-svg" />
+    </a>
+    <nav class="hdr-nav" aria-label="Hauptmenü">
+      {links.map((l) => (
+        <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <div class="hdr-status"><StatusPill client:load /></div>
+    <div class="hdr-actions">
+      {path !== '/speisekarte' && <a href="/speisekarte" class="btn sm hdr-order">Bestellen</a>}
+      <CartButton client:load />
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(18, 17, 16, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .hdr-in {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: var(--header-h);
+  }
+  .hdr-logo {
+    display: block;
+    flex: none;
+  }
+  .hdr-logo :global(.hdr-logo-svg) {
+    height: calc(var(--header-h) - 14px);
+    width: auto;
+  }
+  .hdr-nav {
+    display: none;
+    gap: 4px;
+  }
+  .hdr-nav a {
+    padding: 8px 12px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--muted);
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  .hdr-nav a:hover,
+  .hdr-nav a[aria-current='page'] {
+    color: var(--text);
+    background: var(--surface-2);
+  }
+  .hdr-status {
+    display: none;
+  }
+  .hdr-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+  @media (min-width: 900px) {
+    .hdr-nav {
+      display: flex;
+    }
+  }
+  @media (min-width: 1100px) {
+    .hdr-status {
+      display: block;
+    }
+  }
+  @media (max-width: 380px) {
+    .hdr-order {
+      display: none;
+    }
+  }
+</style>

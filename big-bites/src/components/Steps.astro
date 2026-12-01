@@ -1,0 +1,75 @@
+---
+import { icon } from '../lib/icons';
+import { orderSettings } from '../data/site';
+const steps = [
+  { ic: 'burger', title: ['Aussuchen', ''], text: 'Burger, Wraps, Bowls, Mac & Cheese, Sides, Shakes und Desserts – alles frisch für dich gemacht.' },
+  { ic: 'edit', title: ['Anpassen', ''], text: 'Zutaten weglassen, Extras dazu, Größe wählen oder als Menü mit Pommes und Getränk – ganz wie du willst.' },
+  { ic: 'bag', title: ['Genießen', ''], text: `Liefern lassen oder selbst abholen und ${orderSettings.pickupDiscountPercent} % sparen. Bezahlen kannst du direkt online.` },
+];
+---
+<section id="so-gehts" class="wrap steps" aria-labelledby="steps-title">
+  <p class="eyebrow">So einfach geht's</p>
+  <h2 id="steps-title" class="display section-title">In 3 Schritten zu <span class="o">deinem Essen</span></h2>
+  <ol class="steps-list">
+    {steps.map((s, i) => (
+      <li class="step">
+        <span class="step-num display">{i + 1}</span>
+        <span class="step-ic" set:html={icon(s.ic, 34, 1.6)} />
+        <h3 class="display">{s.title[0]}</h3>
+        <p>{s.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .steps {
+    padding-top: 40px;
+  }
+  .steps-list {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 820px) {
+    .steps-list {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+  }
+  .step {
+    position: relative;
+    padding: 24px 22px 22px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line-2);
+    overflow: hidden;
+  }
+  .step-num {
+    position: absolute;
+    right: 14px;
+    top: -6px;
+    font-size: 6.5rem;
+    color: rgba(242, 107, 29, 0.16);
+  }
+  .step-ic {
+    display: inline-grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: var(--orange-soft);
+    color: var(--orange);
+  }
+  .step h3 {
+    margin-top: 16px;
+    font-size: 2rem;
+  }
+  .step p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+</style>

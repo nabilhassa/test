@@ -40,5 +40,6 @@ npm run build    # finished site in big-bites/dist/
 
 All price calculation lives in `src/lib/pricing.ts` as plain functions, so the server can recalculate every price before payment (never trust prices from the browser).
 
-## Deploying on Netlify
-New site from the `nabilhassa/test` repository, **Base directory:** `big-bites` (the settings come from `big-bites/netlify.toml`).
+## Hosting (Cloudflare)
+The site is served by Cloudflare (Workers static assets). Settings: `wrangler.jsonc`, security headers: `public/_headers`, Node version: `.node-version`.
+Step-by-step setup: **`SETUP-CLOUDFLARE.md`**. Every push to the connected branch deploys automatically (`npm run build`, then `npx wrangler deploy`).

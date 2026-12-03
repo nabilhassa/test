@@ -1,0 +1,11 @@
+// Cloudflare settings for the Big Bites website.
+// The site is fully pre-built (static), so Cloudflare only serves the files in ./dist.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "big-bites",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

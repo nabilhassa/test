@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { icon } from '../lib/icons';
+---
+<Base title="Seite nicht gefunden">
+  <section class="wrap nf">
+    <p class="display nf-code">404</p>
+    <h1 class="display">Diese Seite gibt es <span class="o">nicht</span>.</h1>
+    <p class="lead">Aber Hunger hast du bestimmt trotzdem.</p>
+    <div class="nf-actions">
+      <a href="/speisekarte" class="btn">Zur Speisekarte <Fragment set:html={icon('arrow', 20, 2.2)} /></a>
+      <a href="/" class="btn ghost">Startseite</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding-top: 80px;
+    text-align: center;
+  }
+  .nf-code {
+    font-size: clamp(7rem, 30vw, 14rem);
+    color: transparent;
+    -webkit-text-stroke: 2px var(--orange);
+    line-height: 0.8;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 8vw, 4rem);
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+</style>

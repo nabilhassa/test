@@ -2,7 +2,7 @@
 import CartButton from './islands/CartButton';
 import StatusPill from './islands/StatusPill';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
 const links = [
   { href: '/speisekarte', label: 'Speisekarte' },
   { href: '/#so-gehts', label: "So geht's" },

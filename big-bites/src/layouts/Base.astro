@@ -19,7 +19,9 @@ const {
   home = false,
 } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name} ${site.address.city}` : `${site.name} ${site.address.city} – Burger, Wraps & Bowls`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// pages are built as files (speisekarte.html) but linked without the ending
+const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, '');
+const canonical = new URL(cleanPath, Astro.site);
 ---
 <!doctype html>
 <html lang="de">

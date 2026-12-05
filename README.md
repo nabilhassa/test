@@ -14,5 +14,6 @@ npm run build    # static site in dist/
 - Sections: `src/components/`
 - Colors & fonts: `src/styles/global.css`
 - Project brief questions & Cal.com link: `src/data/brief.ts`
-- Email sending (Netlify Function): `netlify/functions/brief.mts`
+- Email sending + Notion (Netlify Function): `netlify/functions/brief.mts`
+- Cal.com bookings → Notion (Netlify Function): `netlify/functions/cal-webhook.mts`, helpers in `netlify/lib/`
 - Account setup (Netlify, Resend, Cal.com): `SETUP.md`

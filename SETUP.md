@@ -54,6 +54,38 @@ Until then, the form asks for preferred days and a time window, and you confirm 
 
 ---
 
+## 4. Notion: briefs and bookings go into the Client Hub
+
+Every project brief and every Cal.com booking (also from a link in a DM, or cal.com directly) creates or updates the
+person in the **Clients & Prospects** database on the **Client Hub** page. People are matched by email, so a prospect
+you added by hand is updated instead of duplicated.
+
+1. Go to **notion.so/profile/integrations → New integration**. Name: `MNH Website`, workspace: the work workspace.
+   Copy the **Internal Integration Secret**.
+2. Open the **Client Hub** page in Notion → **•••** → **Connections** → add **MNH Website**.
+3. In **Netlify → Environment variables** add `NOTION_TOKEN` = the secret (mark it as a secret).
+4. In **Cal.com → Settings → Developer → Webhooks → New**:
+   - Subscriber URL: `https://mnhxmotion.com/api/cal-webhook`
+   - Events: **Booking created**, **Booking rescheduled**, **Booking cancelled**
+   - Secret: a long random password
+5. In Netlify add `CAL_WEBHOOK_SECRET` = the same password, then **Deploys → Trigger deploy**.
+6. Test: book a call with your own email → it shows up in **🎥 Upcoming calls** within a few seconds.
+   Cancel it → the status goes back to **Replied**.
+
+What the automation writes:
+
+| Event | Status | Also |
+|---|---|---|
+| Brief without a call | New brief | Contact details, service, budget, timeline, full brief in the page, follow-up today |
+| Brief with a call / Cal.com booking | Call booked | Call date, video link, follow-up on the call day |
+| Booking rescheduled | stays Call booked | New call date |
+| Booking cancelled | Replied (only if it was Call booked) | Call date cleared, follow-up today |
+
+Later statuses (Proposal sent, In production, Won) are never changed automatically, and names, sources and notes
+you wrote yourself are kept.
+
+---
+
 ## Variables overview
 
 | Variable | Required | Example |
@@ -62,3 +94,6 @@ Until then, the form asks for preferred days and a time window, and you confirm 
 | `BRIEF_TO` | no (default mnhxmotion@gmail.com) | `mnhxmotion@gmail.com` |
 | `BRIEF_FROM` | after domain is verified | `MNH XMotion <brief@mnhxmotion.com>` |
 | `CONFIRM_FROM` | after domain is verified | `MNH XMotion <hello@mnhxmotion.com>` |
+| `NOTION_TOKEN` | for the Client Hub | `ntn_…` |
+| `CAL_WEBHOOK_SECRET` | for Cal.com bookings | a long random password |
+| `NOTION_CLIENTS_DB` | no (default: Clients & Prospects) | `702213e171ea4f0eaec76bb3ec7943c6` |

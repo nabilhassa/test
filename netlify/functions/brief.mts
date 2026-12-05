@@ -7,6 +7,11 @@
 //                    (default: Resend's test sender, which can only email the Resend account owner)
 //   CONFIRM_FROM     optional. When set (needs a verified domain in Resend), the client also
 //                    receives a confirmation email from this address. Client replies go to BRIEF_TO.
+//   NOTION_TOKEN     optional. When set, every brief is also saved in the Client Hub in Notion
+//                    (see netlify/lib/notion.ts). A Notion error never fails the brief.
+
+import { notionFromEnv } from '../lib/notion.ts';
+import { saveBriefToNotion } from '../lib/brief-notion.ts';
 
 type Answers = Record<string, string | string[]>;
 
@@ -184,6 +189,13 @@ export default async (req: Request) => {
       html: c.html,
       text: c.text,
     }).catch((e) => console.error(e));
+  }
+
+  // Client Hub in Notion: create the person, or update them if they are already there (same email)
+  const notion = notionFromEnv(env);
+  if (notion) {
+    const lang = String(body.lang || 'en').slice(0, 2);
+    await saveBriefToNotion(notion, answers, lang, LABELS).catch((e) => console.error('Notion:', e));
   }
 
   return json({ ok: true });

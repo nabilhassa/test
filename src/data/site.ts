@@ -12,11 +12,13 @@ export const contact = {
 
 export type Category = 'vfx' | 'cinematic' | 'motion';
 
-export const portfolio: { id: string; title: string; category: Category }[] = [
-  { id: '14pnOhSx3rHIYcbGD_VM4oMK6meZf7EQT', title: 'Project 01', category: 'vfx' },
-  { id: '1Hq7kyRMaP65MyYWHzvWUA6D2kaoFgYBv', title: 'Project 02', category: 'cinematic' },
-  { id: '1fRhCTF7WAAvuTV26DklBP1dLjK6EqQna', title: 'Project 03', category: 'motion' },
-  { id: '1hSVQLBo1BGQez0R5ZzYjoLiaM_PGhgOI', title: 'Project 04', category: 'cinematic' },
+// Videos are hosted on the site itself (public/videos): 720p web MP4 + a cover image each.
+// To add one: put project-05.mp4 + project-05.jpg in public/videos and add a line here.
+export const portfolio: { file: string; title: string; category: Category }[] = [
+  { file: 'project-01', title: 'Project 01', category: 'vfx' },
+  { file: 'project-02', title: 'Project 02', category: 'cinematic' },
+  { file: 'project-03', title: 'Project 03', category: 'motion' },
+  { file: 'project-04', title: 'Project 04', category: 'cinematic' },
 ];
 
 const en = {

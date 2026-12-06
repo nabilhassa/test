@@ -24,15 +24,10 @@ const cats = Object.entries(w.categories) as [keyof typeof w.categories, string]
     <ul class="grid" data-grid>
       {portfolio.map((v, i) => (
         <li class="item reveal" style={`--d:${0.1 + (i % 3) * 0.08}s`} data-cat={v.category}>
-          <button class="tile" data-spot data-video={v.id} data-title={v.title} aria-label={`${w.play}: ${v.title}`}>
+          <button class="tile" data-spot data-video={`/videos/${v.file}.mp4`} data-poster={`/videos/${v.file}.jpg`} data-title={v.title} aria-label={`${w.play}: ${v.title}`}>
             <span class="thumb" aria-hidden="true">
-              <img
-                src={`https://drive.google.com/thumbnail?id=${v.id}&sz=w1000`}
-                alt=""
-                loading="lazy"
-                referrerpolicy="no-referrer"
-                onerror="this.remove()"
-              />
+              <img src={`/videos/${v.file}.jpg`} alt="" loading="lazy" decoding="async" onerror="this.remove()" />
+              <video class="preview" muted loop playsinline preload="none" data-src={`/videos/${v.file}.mp4`}></video>
               <span class="fallback"><Monogram class="fb-mono" /></span>
             </span>
             <span class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -54,7 +49,7 @@ const cats = Object.entries(w.categories) as [keyof typeof w.categories, string]
       <button class="close" data-close aria-label={w.close}>
         <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
-      <div class="ratio"><iframe data-iframe title="Video" allow="autoplay; fullscreen"></iframe></div>
+      <div class="ratio"><video data-vid controls playsinline preload="metadata"></video></div>
     </div>
   </dialog>
 </section>
@@ -127,7 +122,10 @@ const cats = Object.entries(w.categories) as [keyof typeof w.categories, string]
   .frame { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-strong); box-shadow: 0 0 80px -10px rgba(255,122,47,.4); background: #000; }
   /* sized to the video's own shape (portrait or landscape), never cropped */
   .ratio { --ar: 1.7778; aspect-ratio: var(--ar); width: min(1100px, 94vw, calc(84vh * var(--ar))); max-height: 84vh; }
-  .ratio iframe { width: 100%; height: 100%; border: 0; }
+  .ratio video { width: 100%; height: 100%; display: block; background: #000; object-fit: contain; }
+  /* silent preview while hovering a tile (computer only) */
+  .thumb .preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0; transition: opacity .5s; }
+  .tile:hover .thumb .preview.on { opacity: 1; }
   .close { position: absolute; z-index: 2; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(6,6,15,.7); display: grid; place-items: center; }
   .close svg { width: 20px; height: 20px; }
 
@@ -154,22 +152,42 @@ const cats = Object.entries(w.categories) as [keyof typeof w.categories, string]
     }),
   );
 
-  // Video player dialog
+  // Video player dialog (videos hosted on the site, native player)
   const dlg = document.querySelector<HTMLDialogElement>('[data-player]')!;
-  const frame = dlg.querySelector<HTMLIFrameElement>('[data-iframe]')!;
-  document.querySelectorAll<HTMLButtonElement>('[data-video]').forEach((btn) =>
+  const vid = dlg.querySelector<HTMLVideoElement>('[data-vid]')!;
+  const ratio = dlg.querySelector<HTMLElement>('.ratio')!;
+  vid.addEventListener('loadedmetadata', () => {
+    if (vid.videoWidth && vid.videoHeight) ratio.style.setProperty('--ar', String(vid.videoWidth / vid.videoHeight));
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-video]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      // take the video's shape from its thumbnail so portrait videos aren't cut off
-      const thumb = btn.querySelector<HTMLImageElement>('.thumb img');
-      const ar = thumb && thumb.naturalWidth && thumb.naturalHeight ? thumb.naturalWidth / thumb.naturalHeight : 16 / 9;
-      dlg.querySelector<HTMLElement>('.ratio')!.style.setProperty('--ar', String(ar));
-      frame.src = `https://drive.google.com/file/d/${btn.dataset.video}/preview`;
-      frame.title = btn.dataset.title ?? 'Video';
+      btn.querySelector<HTMLVideoElement>('.preview')?.pause();
+      vid.poster = btn.dataset.poster ?? '';
+      vid.src = btn.dataset.video!;
+      vid.title = btn.dataset.title ?? 'Video';
       dlg.showModal();
-    }),
-  );
+      vid.play().catch(() => {});
+    });
+    // silent preview on hover (computers only; phones just show the cover)
+    const pv = btn.querySelector<HTMLVideoElement>('.preview');
+    if (pv && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      btn.addEventListener('mouseenter', () => {
+        if (!pv.src) pv.src = pv.dataset.src!;
+        pv.currentTime = 0;
+        pv.play().then(() => pv.classList.add('on')).catch(() => {});
+      });
+      btn.addEventListener('mouseleave', () => {
+        pv.pause();
+        pv.classList.remove('on');
+      });
+    }
+  });
   const close = () => dlg.close();
   dlg.querySelector('[data-close]')!.addEventListener('click', close);
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
-  dlg.addEventListener('close', () => { frame.src = 'about:blank'; });
+  dlg.addEventListener('close', () => {
+    vid.pause();
+    vid.removeAttribute('src');
+    vid.load();
+  });
 </script>

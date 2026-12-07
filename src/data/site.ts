@@ -47,7 +47,7 @@ const en = {
     sub: 'For brands & creators who want to differentiate their content from others.',
     cta: 'Start Project',
     secondary: 'See our work',
-    tags: ['FX', 'VFX', '3D', 'COLOR'],
+    tags: ['SFX', 'VFX', '3D', 'COLOR'],
   },
   strips: [
     ['XMOTION', 'VFX', '3D ANIMATION', 'COLOR', 'STORYTELLING', 'ADS'],
@@ -158,7 +158,7 @@ const de: Content = {
     sub: 'Für Marken & Creator, die sich mit ihrem Content von anderen abheben wollen.',
     cta: 'Projekt starten',
     secondary: 'Unsere Arbeiten',
-    tags: ['FX', 'VFX', '3D', 'COLOR'],
+    tags: ['SFX', 'VFX', '3D', 'COLOR'],
   },
   strips: [
     ['XMOTION', 'VFX', '3D ANIMATION', 'COLOR', 'STORYTELLING', 'ADS'],
@@ -267,7 +267,7 @@ const ar: Content = {
     sub: 'للعلامات التجارية وصنّاع المحتوى الذين يريدون أن يتميّز محتواهم عن الآخرين.',
     cta: 'ابدأ مشروعك',
     secondary: 'شاهد أعمالنا',
-    tags: ['FX', 'VFX', '3D', 'COLOR'],
+    tags: ['SFX', 'VFX', '3D', 'COLOR'],
   },
   strips: [
     ['XMOTION', 'VFX', '3D ANIMATION', 'COLOR', 'STORYTELLING', 'ADS'],

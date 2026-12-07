@@ -5,7 +5,7 @@ const { words, reverse = false, tilt = -2 } = Astro.props;
 const row = [...words, ...words, ...words];
 ---
 
-<div class="strip-wrap" style={`--tilt:${tilt}deg`} aria-hidden="true">
+<div class="strip-wrap" dir="ltr" style={`--tilt:${tilt}deg`} aria-hidden="true">
   <div class="strip">
     <div class:list={['track', { reverse }]}>
       {[0, 1].map(() => (

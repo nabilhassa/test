@@ -241,9 +241,9 @@ export function initVortex(canvas: HTMLCanvasElement, img: HTMLImageElement, opt
   let H = 0;
   let objPos: [number, number] = [0.5, 0.5];
   const resize = () => {
-    const rect = canvas.getBoundingClientRect();
-    W = rect.width;
-    H = rect.height;
+    // the canvas's own (unzoomed) size; the scroll zoom on the hero doesn't change it
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
     if (!W || !H) return;
     renderer.setSize(W, H, false);
     composer.setPixelRatio(dpr);
@@ -265,14 +265,17 @@ export function initVortex(canvas: HTMLCanvasElement, img: HTMLImageElement, opt
   let lastMask = '';
   const align = () => {
     const rect = canvas.getBoundingClientRect();
+    if (!rect.width) return;
+    // screen measurements include the hero's scroll zoom; divide it out to get canvas pixels
+    const k = W / rect.width;
     const ir = img.getBoundingClientRect();
     const iw = img.naturalWidth || 1792;
     const ih = img.naturalHeight || 2400;
     const sc = Math.max(ir.width / iw, ir.height / ih);
-    const rw = iw * sc;
-    const rh = ih * sc;
-    const cx = ir.left - rect.left + (ir.width - rw) * objPos[0] + rw * EYE.x;
-    const cy = ir.top - rect.top + (ir.height - rh) * objPos[1] + rh * EYE.y;
+    const rw = iw * sc * k;
+    const rh = ih * sc * k;
+    const cx = (ir.left - rect.left) * k + (ir.width * k - rw) * objPos[0] + rw * EYE.x;
+    const cy = (ir.top - rect.top) * k + (ir.height * k - rh) * objPos[1] + rh * EYE.y;
     group.position.set(cx - W / 2, H / 2 - cy, 0);
     group.scale.setScalar((rw * EYE.iris) / CONFIG.maxRadius);
     // clip to the eye opening (soft edge at the iris rim and the eyelids)

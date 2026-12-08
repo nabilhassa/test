@@ -25,29 +25,40 @@ export function initIris(canvas: HTMLCanvasElement, img: HTMLImageElement, opts:
   });
 
   let W = 0, H = 0, cx = 0, cy = 0, R = 0;
+  // canvas size in its own (unzoomed) pixels; transforms like the scroll zoom don't change it
   const layout = () => {
-    const rect = canvas.getBoundingClientRect();
-    W = rect.width;
-    H = rect.height;
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
+    locate();
+  };
+  // where the iris is right now. Measured every frame, because the eye "breathes" and zooms
+  // while scrolling. Screen measurements include the zoom of the hero, so they are divided by
+  // it to get back to the canvas's own pixels (otherwise the ring drifts off the eye).
+  const locate = () => {
+    const rect = canvas.getBoundingClientRect();
+    if (!W || !rect.width) return;
+    const k = W / rect.width;
     const ir = img.getBoundingClientRect();
     const iw = img.naturalWidth || 1792;
     const ih = img.naturalHeight || 2400;
     const scale = Math.max(ir.width / iw, ir.height / ih);
     const rw = iw * scale;
     const rh = ih * scale;
-    const [px, py] = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
-    const ox = (ir.width - rw) * (isNaN(px) ? 0.5 : px);
-    const oy = (ir.height - rh) * (isNaN(py) ? 0.5 : py);
-    cx = ir.left - rect.left + ox + rw * IRIS.x;
-    cy = ir.top - rect.top + oy + rh * IRIS.y;
-    R = rw * IRIS.r;
+    const [px, py] = objPos;
+    const ox = (ir.width - rw) * px;
+    const oy = (ir.height - rh) * py;
+    cx = (ir.left - rect.left + ox + rw * IRIS.x) * k;
+    cy = (ir.top - rect.top + oy + rh * IRIS.y) * k;
+    R = rw * IRIS.r * k;
   };
+  const readPos = () => getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100).map((v) => (isNaN(v) ? 0.5 : v));
+  let objPos = readPos();
   layout();
   const ro = new ResizeObserver(layout);
   ro.observe(canvas);
-  img.addEventListener('load', layout);
+  img.addEventListener('load', () => { objPos = readPos(); layout(); });
 
   let mx = 0, my = 0, tmx = 0, tmy = 0;
   window.addEventListener('pointermove', (e) => {
@@ -63,6 +74,7 @@ export function initIris(canvas: HTMLCanvasElement, img: HTMLImageElement, opts:
     last = now;
     mx += (tmx - mx) * 0.04;
     my += (tmy - my) * 0.04;
+    locate();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';

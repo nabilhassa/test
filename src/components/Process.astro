@@ -16,7 +16,7 @@ const p = L.process;
     <div class="track" aria-hidden="true"><div class="progress" data-progress></div></div>
     <ol class="timeline">
       {p.steps.map((s, i) => (
-        <li class="step reveal" style={`--d:${0.06 * i}s`} data-spot>
+        <li class="step reveal wipe" style={`--d:${0.06 * i}s`} data-spot>
           <span class="key" aria-hidden="true"></span>
           <span class="no">{p.step} {String(i + 1).padStart(2, '0')}</span>
           <h3>{s.t}</h3>

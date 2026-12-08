@@ -23,7 +23,7 @@ const cats = Object.entries(w.categories) as [keyof typeof w.categories, string]
 
     <ul class="grid" data-grid>
       {portfolio.map((v, i) => (
-        <li class="item reveal" style={`--d:${0.1 + (i % 3) * 0.08}s`} data-cat={v.category}>
+        <li class="item reveal wipe" style={`--d:${0.1 + (i % 3) * 0.08}s`} data-cat={v.category}>
           <button class="tile" data-spot data-video={`/videos/${v.file}.mp4`} data-poster={`/videos/${v.file}.jpg`} data-title={v.title} aria-label={`${w.play}: ${v.title}`}>
             <span class="thumb" aria-hidden="true">
               <img src={`/videos/${v.file}.jpg`} alt="" loading="lazy" decoding="async" onerror="this.remove()" />

@@ -18,7 +18,7 @@ const icons: Record<string, string> = {
 
     <div class="grid">
       {s.items.map((it, i) => (
-        <article class="card reveal" style={`--d:${0.12 + i * 0.1}s`} data-spot data-tilt>
+        <article class="card reveal wipe" style={`--d:${0.12 + i * 0.1}s`} data-spot data-tilt>
           <div class="glow" aria-hidden="true"></div>
           <div class="num" aria-hidden="true">0{i + 1}</div>
           <div class="icon" aria-hidden="true">

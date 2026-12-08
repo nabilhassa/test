@@ -20,10 +20,10 @@ const w = L.why;
       <p class="statement reveal" data-split>
         {w.statement.map((p) => (p.hl ? <span class="grad-text">{p.t}</span> : p.t))}
       </p>
-      <p class="text reveal" style="--d:.16s">{w.text}</p>
+      <p class="text reveal" style="--d:.16s" data-scrub>{w.text}</p>
       <ul class="pillars">
         {w.pillars.map((p, i) => (
-          <li class="reveal" style={`--d:${0.2 + i * 0.08}s`} data-spot>
+          <li class="reveal wipe" style={`--d:${0.2 + i * 0.08}s`} data-spot>
             <span class="k">{p.k}</span>
             <span class="t">{p.t}</span>
           </li>

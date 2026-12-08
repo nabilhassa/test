@@ -35,7 +35,7 @@ const items = [
     </div>
     <ul class="list">
       {items.map((it, i) => (
-        <li class="reveal" style={`--d:${0.1 + i * 0.08}s`}>
+        <li class="reveal wipe" style={`--d:${0.1 + i * 0.08}s`}>
           <a href={it.href} target={it.href.startsWith('http') ? '_blank' : undefined} rel={it.href.startsWith('http') ? 'noopener' : undefined}>
             <span class="ic" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={it.icon} />

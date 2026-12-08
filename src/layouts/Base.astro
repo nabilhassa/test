@@ -83,14 +83,35 @@ const jsonLd = {
         },
         { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
       );
+      let pending: Element[] = [];
       els.forEach((el) => {
         // the hero is the first thing people see: reveal it immediately instead of on scroll
         if (el.closest('.hero')) requestAnimationFrame(() => el.classList.add('in'));
-        else io.observe(el);
+        else { io.observe(el); pending.push(el); }
       });
+      // safety net: a fast fling or jump can skip right past an element without the observer
+      // ever seeing it on screen, so also reveal anything that is already above the fold
+      let tick = 0;
+      const sweep = () => {
+        tick = 0;
+        const limit = innerHeight * 0.92;
+        pending = pending.filter((el) => {
+          if (el.classList.contains('in')) return false;
+          if (el.getBoundingClientRect().top < limit && (el as HTMLElement).offsetParent !== null) {
+            el.classList.add('in');
+            io.unobserve(el);
+            return false;
+          }
+          return true;
+        });
+        if (!pending.length) removeEventListener('scroll', onScroll);
+      };
+      const onScroll = () => { if (!tick) tick = requestAnimationFrame(sweep); };
+      addEventListener('scroll', onScroll, { passive: true });
     </script>
     <script>
       import '../scripts/fx';
+      import '../scripts/cinema';
     </script>
   </body>
 </html>

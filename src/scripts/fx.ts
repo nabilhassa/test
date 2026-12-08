@@ -78,6 +78,35 @@ document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
   walk(el, nodes);
   el.replaceChildren(...nodes);
   el.querySelectorAll<HTMLElement>('.wi').forEach((w, i) => w.style.setProperty('--wi', String(i)));
+  // Latin headings go one step further: letter by letter (film-title reveal).
+  // Arabic stays word by word, because Arabic letters must stay joined.
+  if (!rtl) {
+    let ci = 0;
+    el.querySelectorAll<HTMLElement>('.wi').forEach((w) => {
+      const text = w.textContent ?? '';
+      w.textContent = '';
+      for (const ch of text) {
+        const c = document.createElement('span');
+        c.className = 'c';
+        c.textContent = ch;
+        c.style.setProperty('--ci', String(ci++));
+        w.appendChild(c);
+      }
+    });
+    // gradient words: give each letter its colour along copper-light → copper → magenta
+    const stops = [[255, 178, 122], [255, 122, 47], [214, 59, 168]];
+    el.querySelectorAll<HTMLElement>('.grad-text').forEach((g) => {
+      const cs = [...g.querySelectorAll<HTMLElement>('.c')];
+      cs.forEach((c, k) => {
+        const t = cs.length > 1 ? k / (cs.length - 1) : 0;
+        const seg = t < 0.55 ? 0 : 1;
+        const lt = seg === 0 ? t / 0.55 : (t - 0.55) / 0.45;
+        const [a, b] = [stops[seg], stops[seg + 1]];
+        c.style.color = `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * lt)).join(',')})`;
+      });
+    });
+    el.classList.add('chars');
+  }
   el.classList.add('split');
 });
 

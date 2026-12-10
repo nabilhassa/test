@@ -66,6 +66,7 @@ if (!reduced) {
 
   // ---- 3. Hero dolly-out: as you scroll away, the text drifts up out of focus and the eye moves closer ----
   const hero = document.querySelector<HTMLElement>('.hero');
+  const heroText = hero?.querySelector<HTMLElement>('.content') ?? null;
 
   let ticking = false;
   const update = () => {
@@ -74,6 +75,12 @@ if (!reduced) {
     if (hero) {
       const p = Math.min(1, Math.max(0, window.scrollY / (hero.offsetHeight * 0.85)));
       hero.style.setProperty('--hp', p.toFixed(3));
+      // phones: the text sits below the eye, so it only fades once it starts leaving the top of the screen
+      if (heroText) {
+        const r = heroText.getBoundingClientRect();
+        const cp = Math.min(1, Math.max(0, (90 - r.height * 0.3 - r.top) / (r.height * 0.6)));
+        hero.style.setProperty('--cp', cp.toFixed(3));
+      }
     }
     if (scrub && words.length) {
       const r = scrub.getBoundingClientRect();

@@ -233,6 +233,13 @@ html[dir='rtl'] .kicker::after { background: linear-gradient(270deg, var(--coppe
   filter: blur(calc(var(--hp, 0) * 10px));
 }
 .hero .media { scale: calc(1 + var(--hp, 0) * .12); transform-origin: 50% 45%; }
+@media (max-width: 760px) {
+  .hero .content {
+    transform: translate3d(0, calc(var(--cp, 0) * -60px), 0);
+    opacity: calc(1 - var(--cp, 0) * 1.1);
+    filter: none; /* no blur on phones: it reads as a bug while you're still reading */
+  }
+}
 
 /* Light sheen across the main buttons every few seconds */
 .btn-primary { overflow: hidden; isolation: isolate; }
